@@ -1,0 +1,53 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:latest
+    container_name: mosquitto
+    restart: unless-stopped
+    ports:
+      - "${MQTT_PORT:-1883}:1883"
+    volumes:
+      - ./config/mosquitto.conf:/mosquitto/config/mosquitto.conf
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_log:/mosquitto/log
+    networks:
+      - iot-net
+
+  nodered:
+    image: nodered/node-red:latest
+    container_name: nodered
+    restart: unless-stopped
+    ports:
+      - "${NODERED_PORT:-1880}:1880"
+    volumes:
+      - nodered_data:/data
+    depends_on:
+      - mosquitto
+      - thingsboard
+    networks:
+      - iot-net
+
+  thingsboard:
+    image: thingsboard/tb-postgres:latest
+    container_name: thingsboard
+    restart: unless-stopped
+    ports:
+      - "${THINGSBOARD_PORT:-8080}:9090"
+      - "1884:1883"
+    environment:
+      - TB_QUEUE_TYPE=in-memory
+    volumes:
+      - tb_data:/data
+      - tb_logs:/var/log/thingsboard
+    networks:
+      - iot-net
+
+volumes:
+  mosquitto_data:
+  mosquitto_log:
+  nodered_data:
+  tb_data:
+  tb_logs:
+
+networks:
+  iot-net:
+    driver: bridge
