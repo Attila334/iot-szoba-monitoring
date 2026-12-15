@@ -64,5 +64,21 @@ vcpkg_installed/
 *.dwo
 
 # test output & cache
+
+Kódrészlet
+# Saját konfiguráció és érzékeny adatok
+secrets.h
+**/secrets.h
+.env
+secrets.*
+config.local.json
+*.pem
+*.key
+
+# Build és IDE fájlok
+.pio/
+.vscode/
+node_modules/
+data/
 Testing/
 .cache/
