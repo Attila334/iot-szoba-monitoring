@@ -55,7 +55,7 @@ A helyi OLED-kezelést (az 5 kijelzőoldal tartalmát és a gomb működését),
 
 ## 7. Tesztelés és képernyőképek
 
-A tesztelési ellenőrzőlista a [`demo/tests/test-checklist.md`](demo/tests/test-checklist.md) fájlban érhető el.
+A tesztjegyzőkönyv a [`docs/testing/test-protocol.md`](docs/testing/test-protocol.md) fájlban érhető el.
 
 ### Node-RED
 ![Node-RED](demo/screenshots/nodered%20(2).jpg)
