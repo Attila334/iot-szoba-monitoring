@@ -48,3 +48,24 @@ A fizikai prototípus fotója a [`docs/images/prototipus.jpg`](docs/images/proto
 
    ```bash
    docker compose -f docker/compose.yaml up -d
+
+   ## 6. Felhasználói útmutató
+
+A helyi OLED-kezelést (az 5 kijelzőoldal tartalmát és a gomb működését), valamint a Node-RED és ThingsBoard dashboardok használatát a [`docs/user-guide.md`](docs/user-guide.md) írja le.
+
+## 7. Tesztelés és képernyőképek
+
+A tesztelési ellenőrzőlista a [`demo/tests/test-checklist.md`](demo/tests/test-checklist.md) fájlban érhető el. A működő Node-RED és ThingsBoard felületekről készült képernyőképek a `demo/screenshots/` mappában találhatók:
+
+- `nodered-flow.png`
+- `thingsboard-dashboard.png`
+- `thingsboard-telemetry.png`
+
+## 8. Készítők és felelősségi körök
+
+| Név | Neptun-kód | GitHub-felhasználónév | Felelősségi kör |
+|---|---|---|---|
+| Bakk Bence | `R0X2KR` | `BakkBence` | Architektúra- és bekötési diagramok, hardver/MQTT dokumentáció, képernyőképek, felhasználói útmutató, fő README és v1.0 Release |
+| Kiss Dávid | `EDG24O` | `Hunty1` | Fizikai hardverprototípus megépítése, ESP32 firmware fejlesztése, valamint a konténerizált háttérrendszer (Docker, Mosquitto, Node-RED, ThingsBoard) konfigurálása |
+| Demeter Attila | `JY133Z` | `Attila334` | Repository alapstruktúra és `.gitignore` kialakítása, rendszerarchitektúra, biztonsági dokumentáció, tesztjegyzőkönyv és bemutató forgatókönyv elkészítése |
+
